@@ -502,6 +502,21 @@ primary colour of the client theme.
 After a change, run `build-assets.sh` on the central host and restart the `proxy` container. Each
 gateway reads the assets when its container starts.
 
+## Second screen
+
+The room system can show one shared screen or extra video of the meeting as its second picture, next to
+the meeting. A person starts it with the second screen switch on the phone. It is off until then.
+
+- The gateway asks the room system for its content channel (BFCP). The room system decides. If it
+  refuses, the phone says so, and nothing else changes: the meeting picture always has every share.
+- With several videos, `Previous` and `Next` on the phone choose which one is shown.
+- When the room system presents, or takes the channel back, the second screen ends. It does not come back
+  by itself: a person starts it again on the phone.
+- The eduMEET client must have the attributes of its window buttons (see browser-automation.md in the
+  edumeet-client repository).
+
+`DUAL_SCREEN_LAYOUT=false` in `gateway.env` takes the switch away.
+
 ## See the usage
 
 Run `central/usage.sh` as root on the central host. It shows, for each gateway host, the gateways
