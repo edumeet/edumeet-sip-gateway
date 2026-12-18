@@ -11,10 +11,11 @@
   background: transparent;
 }
 
-/* Room systems show their own camera in the bottom right corner at the start of a call. */
+/* Room systems show their own camera in the bottom right corner at the start of a call. menu.js sets
+   right: 50px inline, which only !important overrides. */
 #qr-container {
-  right: auto;
-  left: 50px;
+  right: auto !important;
+  left: 50px !important;
 }
 
 body,
