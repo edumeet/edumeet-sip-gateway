@@ -2,6 +2,19 @@
 
 #bg {
   background: linear-gradient(135deg, rgba(1, 42, 74, 1) 0%, rgba(1, 58, 99, 1) 50%, rgba(1, 73, 124, 1) 100%);
+  opacity: 1;
+  transition: none;
+}
+
+/* The logo is the one for dark backgrounds: the splash shows it on the blue from the first frame. */
+#splash {
+  background: transparent;
+}
+
+/* Room systems show their own camera in the bottom right corner at the start of a call. */
+#qr-container {
+  right: auto;
+  left: 50px;
 }
 
 body,
