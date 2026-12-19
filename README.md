@@ -320,10 +320,12 @@ web server that the central host and the gateway hosts can reach. Copy the scrip
   of the web server at `IMAGES_URL`. It deletes the SIP tar files of other versions, and changes
   no other file there. It removes the images that it built from Docker after it saved them.
 - `central/prepare.sh` and `gateway-host/install.sh` load the images with `fetch-images.sh` and
-  tag them `<name>:local`. They stop when `current_sip_version.txt` is not the version in
+  tag them `<name>:local`. An image whose tag Docker already has is not downloaded again. For a
+  missing image, they stop when `current_sip_version.txt` is not the version in
   `SIPMEDIAGW_VERSION`.
 
-Each change of `SIPMEDIAGW_VERSION` needs a build first.
+Each change of `SIPMEDIAGW_VERSION` needs a build first. Each build needs a new tag: a host that
+has the tag does not download it again.
 
 ## Set up the central host
 
