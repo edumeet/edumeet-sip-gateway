@@ -9,7 +9,8 @@ Type=exec
 RemainAfterExit=yes
 EnvironmentFile=/etc/edumeet-sip-gateway/gateway.env
 ExecStart=@REPO_DIR@/gateway-host/start.sh
-ExecStop=-/bin/bash ${SIPMEDIAGW_DIR}/deploy/services/stop_all_gateways.bash
+ExecStop=@REPO_DIR@/gateway-host/stop.sh
+SuccessExitStatus=SIGKILL
 TimeoutStopSec=120
 
 [Install]

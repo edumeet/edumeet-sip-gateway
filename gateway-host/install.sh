@@ -59,7 +59,7 @@ bash "$repo_dir/fetch-images.sh" edumeet-sip-gateway
 python3 -m venv "$repo_dir/.venv"
 "$repo_dir/.venv/bin/pip" install --quiet fastapi uvicorn
 
-chmod 755 "$repo_dir/gateway-host/start.sh" "$repo_dir/gateway-host/turn-credentials.sh" "$repo_dir/firewall.sh"
+chmod 755 "$repo_dir/gateway-host/start.sh" "$repo_dir/gateway-host/stop.sh" "$repo_dir/gateway-host/turn-credentials.sh" "$repo_dir/firewall.sh"
 for unit in edumeet-sip-gateway.service edumeet-sip-turn-credentials.service edumeet-sip-turn-credentials.timer; do
     sed "s|@REPO_DIR@|$repo_dir|g" "$repo_dir/gateway-host/systemd/$unit" > "/etc/systemd/system/$unit"
 done
