@@ -3,7 +3,8 @@
 # each one <name>:local. Usage: IMAGES_URL=... fetch-images.sh <name>...
 # The build server builds them with edumeet-sip-gateway/build_and_publish.sh and writes the
 # version it built in current_sip_version.txt. An image whose tag Docker already has is not
-# downloaded again: each build has a new tag.
+# downloaded again: each build has a new tag. The gateway image also says its version in GW_VERSION,
+# so a <name>:local with this version gets its tag back.
 
 set -euo pipefail
 
@@ -13,6 +14,10 @@ ref="$(tr -d '[:space:]' < "$repo_dir/SIPMEDIAGW_VERSION")"
 missing=()
 for name in "$@"; do
     if docker image inspect "edumeet/$name:$ref" >/dev/null 2>&1; then
+        echo "$name $ref is already loaded."
+    elif docker image inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$name:local" 2>/dev/null \
+        | grep -qx "GW_VERSION=$ref"; then
+        docker tag "$name:local" "edumeet/$name:$ref"
         echo "$name $ref is already loaded."
     else
         missing+=("$name")

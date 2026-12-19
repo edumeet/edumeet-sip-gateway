@@ -22,3 +22,8 @@ docker compose up -d --renew-anon-volumes
 docker compose ps
 echo "Removing the images that no container uses..."
 docker image prune -a -f
+# The prune also removes the version tags, which no container uses; fetch-images.sh looks for them.
+ref="$(tr -d '[:space:]' < "$repo_dir/SIPMEDIAGW_VERSION")"
+for name in edumeet-sip-kamailio edumeet-sip-proxy; do
+    docker tag "$name:local" "edumeet/$name:$ref"
+done

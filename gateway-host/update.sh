@@ -24,6 +24,8 @@ done
 if docker ps -q --filter ancestor=edumeet-sip-gateway:local | grep -q .; then
     echo "Removing the images that no container uses..."
     docker image prune -a -f
+    # The prune also removes the version tag, which no container uses; fetch-images.sh looks for it.
+    docker tag edumeet-sip-gateway:local "edumeet/edumeet-sip-gateway:$(tr -d '[:space:]' < "$repo_dir/SIPMEDIAGW_VERSION")"
 else
     echo "No gateway container runs, so the old images stay. See: journalctl -u edumeet-sip-gateway" >&2
     exit 1
