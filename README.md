@@ -492,9 +492,11 @@ primary colour of the client theme.
   https://datashare.ed.ac.uk/handle/10283/3270, base model on the NVIDIA Hi-Fi TTS dataset).
   Make new ones as MP3, 44.1 kHz, mono. The room hears `platform_en.mp3` only when it sees a list of
   instances. Its text names the eduMEET Federation, so replace it for a list of your own.
-- `assets/proxy/brand.js` sets the name, the accent colour and the texts of the phone pages that
-  differ from SIPMediaGW, in all their languages. `assets/proxy/favicon.svg` is the icon of the
-  phone pages.
+- `assets/proxy/brand.js` sets the name, the accent colour, the logos and the texts of the phone
+  pages that differ from SIPMediaGW, in all their languages. The phone pages show the logo of the
+  client for their theme: `assets/proxy/logo.svg` (`public/images/logo.edumeet.svg`) on the light
+  theme, `assets/proxy/logo-light.svg` (`logo.edumeet.light.svg`) on the dark theme.
+  `assets/proxy/favicon.svg` is the browser tab icon of the phone pages.
 - `allPlatforms` is the name of the full list of the instances: `Federation` on the room screen
   (`assets/gateway/IVR/index.html`), and in each language of the phone pages
   (`assets/proxy/brand.js`). Change them for a list of your own.

@@ -1,13 +1,16 @@
 // Derived from SIPMediaGW deploy/proxyAPI/brand.js (Apache-2.0). Changes: the service name
 // and the accent colour (--bf), both taken from the eduMEET client, English when the browser asks
 // for none of the languages of the pages, no link to the portal page (nginx does not serve it),
-// and "Federation", in each language, as the name of the full list of the instances.
+// "Federation", in each language, as the name of the full list of the instances, and the full
+// logo of the client (one for each theme) in place of the name, with the app icon as the tab icon.
 // Loaded before either page's own script, which is why these are plain
 // globals: nothing here is worth a module for.
 const BRAND = {
   name: 'eduMEET',
   tagline: '',
-  logo: '/favicon/favicon.svg',                       // e.g. '/pairing/static/logo.svg'; empty hides it
+  logo: '/favicon/logo.svg',
+  logoDark: '/favicon/logo-light.svg',
+  icon: '/favicon/favicon.svg',
 
   // The pairing page's footer link: the service's presentation, the portal.
   // The pure documentation stays one step away, in the portal's own footer.
@@ -127,19 +130,27 @@ const BRAND = {
 document.title = BRAND.name;
 const iconLink = document.querySelector('link[rel="icon"]');
 if (iconLink) {
-  iconLink.href = BRAND.logo || '';
+  iconLink.href = BRAND.icon || '';
 }
 // The portal loads this file too, for BRAND.name alone: guard the elements
 // it does not have.
 const brandName = document.querySelector('#brand-name');
-if (brandName) brandName.textContent = BRAND.name;
+if (brandName && !BRAND.logo) brandName.textContent = BRAND.name;
 const brandTagline = document.querySelector('#brand-tagline');
 if (brandTagline) brandTagline.textContent = BRAND.tagline;
 if (BRAND.logo) {
   const logo = document.getElementById('brand-logo');
   if (logo) {
-    logo.src = BRAND.logo;
+    const root = document.documentElement;
+    const showLogo = () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      logo.src = dark && BRAND.logoDark ? BRAND.logoDark : BRAND.logo;
+    };
     logo.alt = BRAND.name;
+    showLogo();
+    new MutationObserver(showLogo).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 }
 

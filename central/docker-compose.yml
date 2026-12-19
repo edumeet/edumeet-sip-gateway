@@ -57,6 +57,8 @@ services:
     volumes:
       - ../assets/proxy/brand.js:/app/brand.js:ro
       - ../assets/proxy/favicon.svg:/app/favicon.svg:ro
+      - ../assets/proxy/logo.svg:/app/logo.svg:ro
+      - ../assets/proxy/logo-light.svg:/app/logo-light.svg:ro
       - ../build/assets.tar.xz:/app/assets/assets.tar.xz:ro
     depends_on:
       - redis
