@@ -16,7 +16,11 @@ fi
 "$repo_dir/gateway-host/install.sh" --update
 
 # Without a running gateway the prune would also remove the gateway image, and SIPMediaGW would build
-# it for the next call.
+# it for the next call. The gateways start in the background, so wait for the first one.
+for _ in $(seq 60); do
+    docker ps -q --filter ancestor=edumeet-sip-gateway:local | grep -q . && break
+    sleep 2
+done
 if docker ps -q --filter ancestor=edumeet-sip-gateway:local | grep -q .; then
     echo "Removing the images that no container uses..."
     docker image prune -a -f

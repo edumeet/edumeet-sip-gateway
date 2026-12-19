@@ -392,7 +392,9 @@ The script does these steps:
 - It installs the systemd service `edumeet-sip-gateway` and the timer
   `edumeet-sip-turn-credentials`.
 
-The service starts one gateway for each 4 vCPU. The timer writes new TURN credentials every hour.
+The service starts one gateway for each 4 vCPU, one after the other in the background (about 10
+seconds each), so the boot, `systemctl` and `update.sh` do not wait for all of them.
+`journalctl -u edumeet-sip-gateway -f` shows the start. The timer writes new TURN credentials every hour.
 A gateway reads them when it starts and keeps them until the end of its next call, which can be
 weeks later, so they are valid for a year (`TURN_CREDENTIAL_TTL` in `gateway.env`, in seconds).
 
@@ -576,9 +578,9 @@ To take changes from Renater/SIPMediaGW:
 
 Both scripts run `git pull` first and then continue with the pulled version of themselves. At the
 end, both remove the images that no container uses (`docker image prune -a -f`), so the images of
-the previous version go away. `gateway-host/update.sh` runs `gateway-host/install.sh` and removes
-images only when a gateway container runs: without one, the prune would also remove the gateway
-image, and SIPMediaGW would build it for the next call.
+the previous version go away. `gateway-host/update.sh` runs `gateway-host/install.sh`, waits up to
+2 minutes for the first gateway, and removes images only when a gateway container runs: without
+one, the prune would also remove the gateway image, and SIPMediaGW would build it for the next call.
 
 `central/update.sh` runs `central/prepare.sh`, then `docker compose up -d --renew-anon-volumes`.
 Do not update with a plain `docker compose up -d`: the Kamailio image keeps its configuration in

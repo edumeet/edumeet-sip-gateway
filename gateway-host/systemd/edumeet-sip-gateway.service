@@ -5,12 +5,11 @@ After=docker.service network-online.target edumeet-sip-turn-credentials.service
 Wants=network-online.target
 
 [Service]
-Type=oneshot
+Type=exec
 RemainAfterExit=yes
 EnvironmentFile=/etc/edumeet-sip-gateway/gateway.env
 ExecStart=@REPO_DIR@/gateway-host/start.sh
-ExecStop=/bin/bash ${SIPMEDIAGW_DIR}/deploy/services/stop_all_gateways.bash
-TimeoutStartSec=900
+ExecStop=-/bin/bash ${SIPMEDIAGW_DIR}/deploy/services/stop_all_gateways.bash
 TimeoutStopSec=120
 
 [Install]
